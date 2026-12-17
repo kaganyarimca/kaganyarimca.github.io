@@ -8,6 +8,7 @@
 <meta name="description" content="Kağan Yarımca — yazılım mühendisi. Veri analizi, makine öğrenmesi, Python ve SQL Server. Software engineer focused on data analysis and machine learning.">
 <meta name="author" content="Kağan Yarımca">
 <link rel="canonical" href="https://kaganyarimca.com/">
+<meta property="og:site_name" content="Kağan Yarımca">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Kağan Yarımca · Yazılım Mühendisi">
 <meta property="og:description" content="Veri analizi, makine öğrenmesi ve yapay zeka üzerine çalışan yazılım mühendisi.">
@@ -23,6 +24,14 @@
   "image": "https://kaganyarimca.com/kagan.jpg",
   "alumniOf": "İstanbul Aydın Üniversitesi",
   "sameAs": ["https://github.com/kaganyarimca", "https://www.linkedin.com/in/kagan-yarimca/"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Kağan Yarımca",
+  "url": "https://kaganyarimca.com/"
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232346E8'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='30' font-weight='700' fill='white'%3EKY%3C/text%3E%3C/svg%3E">
@@ -181,6 +190,28 @@ section.block > .wrap { padding-block: 72px; display: grid; grid-template-column
 .certs .what { grid-column: 1 / -1; color: var(--muted); font-size: .93rem; }
 .edu-sub { font: 500 .78rem var(--font-mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 14px 0 0; }
 
+/* AI demo */
+.demo { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); } }
+.pad-wrap { position: relative; display: grid; gap: 10px; }
+#pad { display: block; width: 100%; max-width: 100%; aspect-ratio: 1; border-radius: 12px; background: #000; touch-action: none; cursor: crosshair; border: 1px solid var(--line); }
+.pad-hint { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: 1; display: grid; place-items: center; color: rgba(255,255,255,.45); font: 500 .9rem var(--font-mono); pointer-events: none; }
+.pad-hint[hidden] { display: none; }
+.demo-side { display: grid; gap: 16px; min-width: 0; }
+.demo-status { font-size: 1.02rem; min-height: 3.2em; }
+.demo-status strong { color: var(--accent); }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 72px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: .92rem; }
+.bar .track { display: block; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.bar .fill { display: block; height: 100%; width: 0; background: var(--muted); border-radius: 5px; transition: width .25s ease; }
+.bar.top .fill { background: var(--accent); }
+.bar.top .name { font-weight: 600; }
+.bar .pct { font: 400 .8rem var(--font-mono); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.demo-actions button { cursor: pointer; font-family: var(--font-body); }
+.demo-actions button:disabled { opacity: .55; cursor: wait; }
+.demo-note { font-size: .85rem; color: var(--muted); }
+
 /* GitHub card */
 .gh {
   display: grid; gap: 10px; padding: 24px; border: 1px solid var(--line); border-radius: 12px;
@@ -219,6 +250,7 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
           <li><a href="#deneyim" data-i18n="nav.exp">Deneyim</a></li>
           <li><a href="#yetenekler" data-i18n="nav.skills">Yetenekler</a></li>
           <li><a href="#egitim" data-i18n="nav.edu">Eğitim</a></li>
+          <li><a href="#demo" data-i18n="nav.demo">YZ Demo</a></li>
           <li><a href="#iletisim" data-i18n="nav.contact">İletişim</a></li>
         </ul>
       </nav>
@@ -251,12 +283,12 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
       <p class="label"><span>01</span> / <span data-i18n="label.about">hakkımda</span></p>
       <div class="body-col">
         <h2 data-i18n="about.title">Merhaba, ben Kağan.</h2>
-        <p data-i18n="about.p1">İstanbul Aydın Üniversitesi'nden 2024'te mezun olmuş bir yazılım mühendisiyim. Lisans eğitimim boyunca yapay zeka, veri analizi ve veritabanı yönetimi alanlarında kendimi geliştirdim; stajlarımda ve iş deneyimimde makine öğrenmesi modelleri, veri temizleme ve SQL Server üzerinde çalıştım.</p>
-        <p data-i18n="about.p2">Takım çalışmasına yatkınım, öğrenmeye açığım ve problemlere çözüm odaklı yaklaşırım. İş dışında satranç ve basketbol oynuyor, gitar çalıyor ve düzenli spor yapıyorum.</p>
+        <p data-i18n="about.p1">İstanbul Aydın Üniversitesi'nden 2024'te mezun olmuş bir yazılım mühendisiyim. Lisans eğitimim boyunca yapay zeka, veri analizi ve veritabanı yönetimi alanlarında kendimi geliştirdim; stajlarımda ve iş deneyimimde makine öğrenmesi modelleri, veri temizleme ve SQL Server üzerinde çalıştım. IELTS eğitimimi tamamlayarak İngilizcemi B2 seviyesine taşıdım.</p>
+        <p data-i18n="about.p2">Takım çalışmasına yatkınım, öğrenmeye açığım ve problemlere çözüm odaklı yaklaşırım. İş dışında basketbol, satranç ve bilardo oynuyor, gitar çalıyorum.</p>
         <dl class="facts">
           <div><dt data-i18n="facts.focus">odak</dt><dd data-i18n="facts.focusv">Veri analizi &amp; YZ</dd></div>
           <div><dt data-i18n="facts.edu">mezuniyet</dt><dd data-i18n="facts.eduv">2024 · Yazılım Müh.</dd></div>
-          <div><dt data-i18n="facts.lang">yabancı dil</dt><dd data-i18n="facts.langv">İngilizce</dd></div>
+          <div><dt data-i18n="facts.lang">yabancı dil</dt><dd data-i18n="facts.langv">İngilizce · B2</dd></div>
         </dl>
       </div>
     </div>
@@ -274,9 +306,9 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
               <h3><span data-i18n="exp1.title">Veri Analisti</span> <span>· Aitial Logiciel SAS</span></h3>
               <p class="date" data-i18n="exp1.date">Oca 2025 – Şub 2025</p>
               <ul>
-                <li data-i18n-html="exp1.b1">Tahmin, sınıflandırma ve yaklaşıklama modellerinin geliştirilip test edilmesinde kıdemli mühendislere destek oldum; hata oranlarını <span class="num">%12</span> azaltan projeye katkı verdim.</li>
-                <li data-i18n-html="exp1.b2">Görüntü tanıma algoritmalarını iyileştiren çalışmada tespit oranlarında <span class="num">%10</span> iyileşme sağlandı.</li>
-                <li data-i18n-html="exp1.b3">Büyük veri kümelerinde veri toplama, temizleme ve özellik çıkarımı yaptım; veri tutarsızlıklarını <span class="num">%15</span> azalttım.</li>
+                <li data-i18n-html="exp1.b1">Kıdemli mühendislerle yaklaşıklama (approximation), tahmin (forecasting) ve sınıflandırma (classification) modelleri geliştirerek hata oranını <span class="num">%12</span> azalttım.</li>
+                <li data-i18n="exp1.b2">Büyük veri kümelerinde veri toplama ve özellik mühendisliği yaparak model doğruluğunu artırdım.</li>
+                <li data-i18n-html="exp1.b3">Görüntü tanıma algoritmalarını iyileştirerek tespit oranını <span class="num">%10</span> artırdım; veri tutarsızlıklarını <span class="num">%15</span> azalttım.</li>
               </ul>
             </div>
           </li>
@@ -286,8 +318,9 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
               <h3><span data-i18n="exp2.title">Stajyer</span> <span>· Fineksus</span></h3>
               <p class="date" data-i18n="exp2.date">Kas 2023 – Oca 2024</p>
               <ul>
-                <li data-i18n="exp2.b1">C# ve .NET teknolojileriyle çalıştım, Docker üzerinde uygulamalar yaptım.</li>
-                <li data-i18n="exp2.b2">MS SQL Server ile veri modelleme, sorgulama ve performans iyileştirme üzerine deneyim kazandım.</li>
+                <li data-i18n="exp2.b1">C# ve .NET ile geliştirme yaparak uygulama geliştirme süreçlerinde deneyim kazandım.</li>
+                <li data-i18n="exp2.b2">Docker üzerinde çalışarak konteyner tabanlı ortamda geliştirme deneyimi edindim.</li>
+                <li data-i18n="exp2.b3">MS SQL Server ile veri modelleme, sorgulama ve performans iyileştirme çalışmaları yürüttüm.</li>
               </ul>
             </div>
           </li>
@@ -297,7 +330,8 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
               <h3><span data-i18n="exp3.title">Stajyer</span> <span>· Mevasoft Yazılım ve Danışmanlık</span></h3>
               <p class="date" data-i18n="exp3.date">May 2023 – Haz 2023</p>
               <ul>
-                <li data-i18n="exp3.b1">Anahtar kelime araştırması, içerik optimizasyonu ve SEO uyumlu metin yazımı üzerine çalıştım.</li>
+                <li data-i18n="exp3.b1">Anahtar kelime araştırması yaparak içerik optimizasyonu çalışmalarına katkı sağladım.</li>
+                <li data-i18n="exp3.b2">SEO uyumlu metinler yazarak arama motoru görünürlüğüne yönelik içerik geliştirdim.</li>
               </ul>
             </div>
           </li>
@@ -307,7 +341,8 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
               <h3><span data-i18n="exp4.title">Yapay Zeka Stajyeri</span> <span>· Okatan ARGE</span></h3>
               <p class="date" data-i18n="exp4.date">Eki 2022 – Oca 2023</p>
               <ul>
-                <li data-i18n="exp4.b1">Python ve makine öğrenmesi kütüphaneleriyle projeler geliştirdim; Git ve GitHub ile sürüm kontrolünü öğrendim.</li>
+                <li data-i18n="exp4.b1">Python ve makine öğrenmesi kütüphaneleriyle projeler geliştirerek modelleme deneyimi kazandım.</li>
+                <li data-i18n="exp4.b2">Git ve GitHub sürüm kontrol sistemlerini kullanarak kod yönetimi yaptım.</li>
               </ul>
             </div>
           </li>
@@ -331,7 +366,6 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
               <li data-i18n="skills.nn">Sinir Ağları</li>
               <li>NLP</li>
               <li>TensorFlow</li>
-              <li data-i18n="skills.bigdata">Büyük Veri</li>
               <li data-i18n="skills.deploy">Model Dağıtımı</li>
             </ul>
           </div>
@@ -383,28 +417,50 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
         <p class="edu-sub" data-i18n="edu.certs">Sertifikalar ve kurslar</p>
         <ul class="certs">
           <li>
-            <strong data-i18n="c1.t">C++ ile Yapay Zeka Programlama</strong>
-            <span class="when" data-i18n="c1.d">Mar 2025</span>
-            <span class="what" data-i18n="c1.w">Gamelab İstanbul · Makine görmesi, doğal dil işleme, veri analizi</span>
-          </li>
-          <li>
             <strong data-i18n="c2.t">Proje Yönetimi</strong>
-            <span class="when" data-i18n="c2.d">Mar 2025</span>
+            <span class="when" data-i18n="c2.d">Şub 2025 – Mar 2025</span>
             <span class="what" data-i18n="c2.w">SCA Social · Proje yönetimi, bilişim hukuku, yapay zeka ve veri bilimi</span>
           </li>
           <li>
-            <strong data-i18n="c4.t">Zaman Yönetimi</strong>
-            <span class="when" data-i18n="c4.d">Mar 2022</span>
-            <span class="what">Truva Akademi</span>
+            <strong data-i18n="c1.t">C++ ile Yapay Zeka Programlama Eğitimi</strong>
+            <span class="when" data-i18n="c1.d">Eyl 2024 – Oca 2025</span>
+            <span class="what" data-i18n="c1.w">Gamelab İstanbul · Makine görmesi, doğal dil işleme, veri analizi</span>
           </li>
         </ul>
       </div>
     </div>
   </section>
 
+  <section class="block" id="demo">
+    <div class="wrap">
+      <p class="label"><span>05</span> / <span data-i18n="label.demo">yz demo</span></p>
+      <div class="body-col">
+        <h2 data-i18n="demo.title">Şekil tanıyan bir sinir ağı</h2>
+        <p data-i18n="demo.intro">Bu demo tamamen tarayıcında çalışır. Önce küçük bir evrişimli sinir ağı (CNN), rastgele üretilmiş 1.800 çizim üzerinde birkaç saniyede eğitilir. Sonra kutuya bir daire, kare ya da üçgen çiz; model ne çizdiğini tahmin etsin.</p>
+        <div class="demo">
+          <div class="pad-wrap">
+            <canvas id="pad" width="280" height="280" aria-label="Çizim alanı"></canvas>
+            <div class="pad-hint" id="pad-hint" data-i18n="demo.hint">buraya çiz</div>
+            <div class="demo-actions">
+              <button class="btn ghost" type="button" id="clear-btn" data-i18n="demo.clear">Temizle</button>
+            </div>
+          </div>
+          <div class="demo-side">
+            <p class="demo-status" id="demo-status" aria-live="polite"></p>
+            <div class="bars" id="bars"></div>
+            <div class="demo-actions">
+              <button class="btn primary" type="button" id="train-btn"></button>
+            </div>
+            <p class="demo-note" data-i18n="demo.note">TensorFlow.js · Conv2D → MaxPool → Conv2D → MaxPool → Dense. Model ve veriler cihazından dışarı çıkmaz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="projeler">
     <div class="wrap">
-      <p class="label"><span>05</span> / <span data-i18n="label.projects">projeler</span></p>
+      <p class="label"><span>06</span> / <span data-i18n="label.projects">projeler</span></p>
       <div class="body-col">
         <h2 data-i18n="projects.title">Çalışmalarım</h2>
         <a class="gh" href="https://github.com/kaganyarimca" target="_blank" rel="noopener">
@@ -418,7 +474,7 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
 
   <section class="block contact" id="iletisim">
     <div class="wrap">
-      <p class="label"><span>06</span> / <span data-i18n="label.contact">iletişim</span></p>
+      <p class="label"><span>07</span> / <span data-i18n="label.contact">iletişim</span></p>
       <div class="body-col">
         <h2 data-i18n="contact.title">Birlikte çalışalım.</h2>
         <p data-i18n="contact.p">İş fırsatları ya da proje fikirleri için bana e-posta veya LinkedIn üzerinden ulaşabilirsiniz.</p>
@@ -455,34 +511,51 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
       "exp.title": "Work experience",
       "label.about": "about", "label.exp": "experience", "label.skills": "skills", "label.edu": "education", "label.projects": "projects", "label.contact": "contact",
       "about.title": "Hi, I'm Kağan.",
-      "about.p1": "I'm a software engineer who graduated from Istanbul Aydın University in 2024. During my studies I focused on AI, data analysis and database management, and in my internships and work I've worked on machine learning models, data cleaning and SQL Server.",
-      "about.p2": "I work well in teams, I'm always learning, and I approach problems with a focus on solutions. Outside work I play chess and basketball, play the guitar and exercise regularly.",
+      "about.p1": "I'm a software engineer who graduated from Istanbul Aydın University in 2024. During my studies I focused on AI, data analysis and database management, and in my internships and work I've worked on machine learning models, data cleaning and SQL Server. I also completed IELTS training and brought my English to B2 level.",
+      "about.p2": "I work well in teams, I'm always learning, and I approach problems with a focus on solutions. Outside work I play basketball, chess and billiards, and play the guitar.",
       "facts.focus": "focus", "facts.focusv": "Data analysis & AI",
       "facts.edu": "graduated", "facts.eduv": "2024 · Software Eng.",
-      "facts.lang": "languages", "facts.langv": "English",
+      "facts.lang": "languages", "facts.langv": "English · B2",
       "exp1.title": "Data Analyst", "exp1.date": "Jan 2025 – Feb 2025",
-      "exp1.b1": "Supported senior engineers in developing and testing forecasting, classification and approximation models; contributed to a project that cut error rates by <span class=\"num\">12%</span>.",
-      "exp1.b2": "Worked on improving image recognition algorithms, raising detection rates by <span class=\"num\">10%</span>.",
-      "exp1.b3": "Collected, cleaned and engineered features on large datasets, reducing data inconsistencies by <span class=\"num\">15%</span>.",
+      "exp1.b1": "Built approximation, forecasting and classification models with senior engineers, cutting the error rate by <span class=\"num\">12%</span>.",
+      "exp1.b2": "Improved model accuracy through data collection and feature engineering on large datasets.",
+      "exp1.b3": "Improved image recognition algorithms, raising the detection rate by <span class=\"num\">10%</span> and reducing data inconsistencies by <span class=\"num\">15%</span>.",
       "exp2.title": "Intern", "exp2.date": "Nov 2023 – Jan 2024",
-      "exp2.b1": "Worked with C# and .NET and built applications on Docker.",
-      "exp2.b2": "Gained experience in data modeling, querying and performance tuning with MS SQL Server.",
+      "exp2.b1": "Gained hands-on application development experience with C# and .NET.",
+      "exp2.b2": "Worked with Docker, gaining experience developing in a container-based environment.",
+      "exp2.b3": "Carried out data modeling, querying and performance tuning work with MS SQL Server.",
       "exp3.title": "Intern", "exp3.date": "May 2023 – Jun 2023",
-      "exp3.b1": "Worked on keyword research, content optimization and SEO-friendly copywriting.",
+      "exp3.b1": "Contributed to content optimization through keyword research.",
+      "exp3.b2": "Wrote SEO-friendly copy to improve search engine visibility.",
       "exp4.title": "AI Intern", "exp4.date": "Oct 2022 – Jan 2023",
-      "exp4.b1": "Built projects with Python and machine learning libraries, and learned version control with Git and GitHub.",
+      "exp4.b1": "Built projects with Python and machine learning libraries, gaining modeling experience.",
+      "exp4.b2": "Managed code using Git and GitHub version control.",
       "skills.title": "Technologies I work with",
       "skills.ai": "Data & AI", "skills.analysis": "Data Analysis", "skills.ml": "Machine Learning", "skills.nn": "Neural Networks",
-      "skills.bigdata": "Big Data", "skills.deploy": "Model Deployment",
+      "skills.deploy": "Model Deployment",
       "skills.db": "Databases", "skills.modeling": "Data Modeling",
       "skills.prog": "Programming & Tools",
       "skills.soft": "Strengths", "skills.pm": "Project Management", "skills.tm": "Time Management", "skills.at": "Analytical Thinking", "skills.ps": "Problem Solving",
       "edu.title": "Education & certificates",
       "edu.dept": "Software Engineering (English)", "edu.school": "Istanbul Aydın University",
       "edu.certs": "Certificates & courses",
-      "c1.t": "AI Programming with C++", "c1.d": "Mar 2025", "c1.w": "Gamelab Istanbul · Computer vision, natural language processing, data analysis",
-      "c2.t": "Project Management", "c2.d": "Mar 2025", "c2.w": "SCA Social · Project management, IT law, AI and data science",
-      "c4.t": "Time Management", "c4.d": "Mar 2022",
+      "c1.t": "AI Programming with C++ Training", "c1.d": "Sep 2024 – Jan 2025", "c1.w": "Gamelab Istanbul · Computer vision, natural language processing, data analysis",
+      "c2.t": "Project Management", "c2.d": "Feb 2025 – Mar 2025", "c2.w": "SCA Social · Project management, IT law, AI and data science",
+      "nav.demo": "AI Demo", "label.demo": "ai demo",
+      "demo.title": "A neural network that recognizes shapes",
+      "demo.intro": "This demo runs entirely in your browser. First, a small convolutional neural network (CNN) trains for a few seconds on 1,800 randomly generated drawings. Then draw a circle, square or triangle in the box and the model will guess what you drew.",
+      "demo.hint": "draw here", "demo.clear": "Clear",
+      "demo.note": "TensorFlow.js · Conv2D → MaxPool → Conv2D → MaxPool → Dense. The model and data never leave your device.",
+      "d.idle": "Press the button to train the model. Training takes a few seconds.",
+      "d.loading": "Loading TensorFlow.js…",
+      "d.data": "Generating 1,800 training drawings…",
+      "d.training": "Training: epoch {e}/{n} · validation accuracy {a}",
+      "d.ready": "Model ready (accuracy {a}). Now draw a shape in the box.",
+      "d.guess": "My guess: <strong>{c}</strong> ({p})",
+      "d.empty": "Draw a shape in the box.",
+      "d.error": "The model couldn't load. Check your internet connection and try again.",
+      "b.train": "Train the model", "b.training": "Training…", "b.retrain": "Train again", "b.retry": "Try again",
+      "cls.0": "circle", "cls.1": "square", "cls.2": "triangle",
       "projects.title": "My work",
       "projects.card": "My code and projects are on GitHub",
       "projects.go": "Open profile →",
@@ -490,7 +563,19 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
       "contact.p": "For job opportunities or project ideas, reach me by email or on LinkedIn.",
       "contact.copy": "Copy", "contact.copied": "Copied", "contact.select": "Selected, press Ctrl+C"
     },
-    tr: { "contact.copied": "Kopyalandı", "contact.select": "Seçildi, Ctrl+C ile kopyala" }
+    tr: {
+      "contact.copied": "Kopyalandı", "contact.select": "Seçildi, Ctrl+C ile kopyala",
+      "d.idle": "Modeli eğitmek için butona bas. Eğitim birkaç saniye sürer.",
+      "d.loading": "TensorFlow.js yükleniyor…",
+      "d.data": "1.800 eğitim çizimi üretiliyor…",
+      "d.training": "Eğitiliyor: tur {e}/{n} · doğrulama doğruluğu {a}",
+      "d.ready": "Model hazır (doğruluk {a}). Şimdi kutuya bir şekil çiz.",
+      "d.guess": "Tahminim: <strong>{c}</strong> ({p})",
+      "d.empty": "Kutuya bir şekil çiz.",
+      "d.error": "Model yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.",
+      "b.train": "Modeli eğit", "b.training": "Eğitiliyor…", "b.retrain": "Yeniden eğit", "b.retry": "Tekrar dene",
+      "cls.0": "daire", "cls.1": "kare", "cls.2": "üçgen"
+    }
   };
   // Türkçe metinler sayfadaki orijinal içerikten alınır
   document.querySelectorAll("[data-i18n]").forEach(function (el) { T.tr[el.dataset.i18n] = el.textContent; });
@@ -505,6 +590,7 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) { if (d[el.dataset.i18nHtml]) el.innerHTML = d[el.dataset.i18nHtml]; });
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
     try { localStorage.setItem("lang", lang); } catch (e) {}
+    if (window.__demoRender) window.__demoRender();
   }
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () { apply(b.dataset.lang); });
@@ -531,6 +617,192 @@ footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); disp
       }, selectFallback);
     } catch (e) { selectFallback(); }
   });
+
+  // --- YZ demosu: tarayıcıda eğitilen şekil sınıflandırıcı ---
+  (function () {
+    var TFJS = "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js";
+    var EPOCHS = 8, PER_CLASS = 600;
+    var pad = document.getElementById("pad");
+    var pctx = pad.getContext("2d", { willReadFrequently: true });
+    var hint = document.getElementById("pad-hint");
+    var statusEl = document.getElementById("demo-status");
+    var barsEl = document.getElementById("bars");
+    var trainBtn = document.getElementById("train-btn");
+    var gen = document.createElement("canvas"); gen.width = gen.height = 112;
+    var gctx = gen.getContext("2d", { willReadFrequently: true });
+    var norm = document.createElement("canvas"); norm.width = norm.height = 28;
+    var nctx = norm.getContext("2d", { willReadFrequently: true });
+    var state = { phase: "idle", epoch: 0, acc: null, probs: null, drawn: false };
+    var model = null;
+
+    function t(k) { return T[current][k] || T.tr[k] || k; }
+    function pct(x) { return "%" + Math.round(x * 100); }
+    function pctEn(x) { return Math.round(x * 100) + "%"; }
+    function fmtPct(x) { return current === "en" ? pctEn(x) : pct(x); }
+    function fill(str, o) { return str.replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
+
+    function render() {
+      var msg;
+      if (state.phase === "idle") msg = t("d.idle");
+      else if (state.phase === "loading") msg = t("d.loading");
+      else if (state.phase === "data") msg = t("d.data");
+      else if (state.phase === "training") msg = fill(t("d.training"), { e: state.epoch, n: EPOCHS, a: state.acc == null ? "…" : fmtPct(state.acc) });
+      else if (state.phase === "error") msg = t("d.error");
+      else if (state.probs) {
+        var best = state.probs.indexOf(Math.max.apply(null, state.probs));
+        msg = fill(t("d.guess"), { c: t("cls." + best), p: fmtPct(state.probs[best]) });
+      } else msg = fill(t("d.ready"), { a: fmtPct(state.acc || 0) });
+      statusEl.innerHTML = msg;
+
+      var probs = state.probs || [0, 0, 0];
+      var best2 = state.probs ? probs.indexOf(Math.max.apply(null, probs)) : -1;
+      barsEl.innerHTML = [0, 1, 2].map(function (i) {
+        return '<div class="bar' + (i === best2 ? ' top' : '') + '"><span class="name">' + t("cls." + i) +
+          '</span><span class="track"><span class="fill" style="width:' + (probs[i] * 100).toFixed(1) + '%"></span></span><span class="pct">' +
+          (state.probs ? fmtPct(probs[i]) : "–") + '</span></div>';
+      }).join("");
+
+      var busy = state.phase === "loading" || state.phase === "data" || state.phase === "training";
+      trainBtn.disabled = busy;
+      trainBtn.textContent = busy ? t("b.training") : state.phase === "ready" ? t("b.retrain") : state.phase === "error" ? t("b.retry") : t("b.train");
+      hint.hidden = state.drawn;
+    }
+    window.__demoRender = render;
+
+    // Çizim alanı
+    function clearPad() {
+      pctx.fillStyle = "#000"; pctx.fillRect(0, 0, 280, 280);
+      state.drawn = false; state.probs = null; render();
+    }
+    var drawing = false, last = null, timer = null;
+    function pos(e) {
+      var r = pad.getBoundingClientRect();
+      return [(e.clientX - r.left) * 280 / r.width, (e.clientY - r.top) * 280 / r.height];
+    }
+    pad.addEventListener("pointerdown", function (e) {
+      drawing = true; last = pos(e); pad.setPointerCapture(e.pointerId);
+      pctx.fillStyle = "#fff"; pctx.beginPath(); pctx.arc(last[0], last[1], 7, 0, 6.3); pctx.fill();
+      state.drawn = true; hint.hidden = true;
+    });
+    pad.addEventListener("pointermove", function (e) {
+      if (!drawing) return;
+      var p = pos(e);
+      pctx.strokeStyle = "#fff"; pctx.lineWidth = 14; pctx.lineCap = "round"; pctx.lineJoin = "round";
+      pctx.beginPath(); pctx.moveTo(last[0], last[1]); pctx.lineTo(p[0], p[1]); pctx.stroke();
+      last = p;
+      clearTimeout(timer); timer = setTimeout(predict, 120);
+    });
+    function end() { if (!drawing) return; drawing = false; predict(); }
+    pad.addEventListener("pointerup", end);
+    pad.addEventListener("pointercancel", end);
+    document.getElementById("clear-btn").addEventListener("click", clearPad);
+
+    // Çizimi 28x28'e ortalayıp ölçekler (eğitim verisiyle aynı işlem)
+    function normalize(src, sctx, w, h) {
+      var d = sctx.getImageData(0, 0, w, h).data, minX = w, minY = h, maxX = -1, maxY = -1;
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        if (d[(y * w + x) * 4] > 40) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+      }
+      if (maxX < 0) return null;
+      var bw = maxX - minX + 1, bh = maxY - minY + 1, sc = 20 / Math.max(bw, bh), dw = bw * sc, dh = bh * sc;
+      nctx.fillStyle = "#000"; nctx.fillRect(0, 0, 28, 28);
+      nctx.drawImage(src, minX, minY, bw, bh, (28 - dw) / 2, (28 - dh) / 2, dw, dh);
+      var nd = nctx.getImageData(0, 0, 28, 28).data, out = new Float32Array(784);
+      for (var i = 0; i < 784; i++) out[i] = nd[i * 4] / 255;
+      return out;
+    }
+
+    // Rastgele, elle çizilmiş gibi şekiller üretir: 0 daire, 1 kare, 2 üçgen
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function densify(c, k) {
+      var out = [];
+      for (var i = 0; i < c.length - 1; i++) for (var j = 0; j < k; j++) {
+        var f = j / k; out.push([c[i][0] + (c[i + 1][0] - c[i][0]) * f, c[i][1] + (c[i + 1][1] - c[i][1]) * f]);
+      }
+      out.push(c[c.length - 1]);
+      return out;
+    }
+    function drawShape(cls) {
+      gctx.fillStyle = "#000"; gctx.fillRect(0, 0, 112, 112);
+      gctx.strokeStyle = "#fff"; gctx.lineWidth = rnd(4, 10); gctx.lineCap = "round"; gctx.lineJoin = "round";
+      var cx = rnd(42, 70), cy = rnd(42, 70), r = rnd(20, 36), rot = rnd(-0.45, 0.45), pts = [], i;
+      if (cls === 0) {
+        var sx = rnd(0.8, 1.2), sy = rnd(0.8, 1.2), st = rnd(0, 6.28), sw = rnd(5.9, 6.6);
+        for (i = 0; i <= 40; i++) { var a = st + sw * i / 40; pts.push([Math.cos(a) * r * sx, Math.sin(a) * r * sy]); }
+      } else if (cls === 1) {
+        var hw = r * rnd(0.8, 1.2), hh = r * rnd(0.8, 1.2);
+        pts = densify([[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh], [-hw, -hh]], 8);
+      } else {
+        var cs = [];
+        for (i = 0; i < 3; i++) { var b = -Math.PI / 2 + i * 2 * Math.PI / 3 + rnd(-0.15, 0.15); cs.push([Math.cos(b) * r, Math.sin(b) * r * rnd(0.9, 1.1)]); }
+        cs.push(cs[0]);
+        pts = densify(cs, 10);
+      }
+      var c = Math.cos(rot), s = Math.sin(rot), j = r * 0.04;
+      gctx.beginPath();
+      pts.forEach(function (p, k) {
+        var x = cx + p[0] * c - p[1] * s + rnd(-j, j), y = cy + p[0] * s + p[1] * c + rnd(-j, j);
+        if (k) gctx.lineTo(x, y); else gctx.moveTo(x, y);
+      });
+      gctx.stroke();
+    }
+
+    function loadTf() {
+      if (window.tf) return Promise.resolve();
+      return new Promise(function (ok, fail) {
+        var sc = document.createElement("script");
+        sc.src = TFJS; sc.onload = ok; sc.onerror = fail;
+        document.head.appendChild(sc);
+      });
+    }
+
+    async function train() {
+      try {
+        state.phase = "loading"; state.probs = null; render();
+        await loadTf();
+        state.phase = "data"; render(); await tf.nextFrame();
+        var n = PER_CLASS * 3, xs = new Float32Array(n * 784), ys = new Float32Array(n * 3), k = 0;
+        for (var i = 0; i < PER_CLASS; i++) for (var c = 0; c < 3; c++) {
+          drawShape(c); xs.set(normalize(gen, gctx, 112, 112), k * 784); ys[k * 3 + c] = 1; k++;
+        }
+        var X = tf.tensor4d(xs, [n, 28, 28, 1]), Y = tf.tensor2d(ys, [n, 3]);
+        if (model) model.dispose();
+        model = tf.sequential();
+        model.add(tf.layers.conv2d({ inputShape: [28, 28, 1], filters: 8, kernelSize: 3, activation: "relu" }));
+        model.add(tf.layers.maxPooling2d({ poolSize: 2 }));
+        model.add(tf.layers.conv2d({ filters: 16, kernelSize: 3, activation: "relu" }));
+        model.add(tf.layers.maxPooling2d({ poolSize: 2 }));
+        model.add(tf.layers.flatten());
+        model.add(tf.layers.dense({ units: 32, activation: "relu" }));
+        model.add(tf.layers.dense({ units: 3, activation: "softmax" }));
+        model.compile({ optimizer: tf.train.adam(0.003), loss: "categoricalCrossentropy", metrics: ["accuracy"] });
+        state.phase = "training"; state.epoch = 0; state.acc = null; render();
+        await model.fit(X, Y, {
+          epochs: EPOCHS, batchSize: 64, validationSplit: 0.15, shuffle: true,
+          callbacks: { onEpochEnd: async function (ep, logs) {
+            state.epoch = ep + 1; state.acc = logs.val_acc != null ? logs.val_acc : logs.val_accuracy; render(); await tf.nextFrame();
+          } }
+        });
+        X.dispose(); Y.dispose();
+        state.phase = "ready"; render();
+        predict();
+      } catch (e) {
+        state.phase = "error"; render();
+      }
+    }
+
+    function predict() {
+      if (state.phase !== "ready" || !model) return;
+      if (!state.drawn) { state.probs = null; render(); return; }
+      var v = normalize(pad, pctx, 280, 280);
+      if (!v) return;
+      state.probs = Array.from(tf.tidy(function () { return model.predict(tf.tensor4d(v, [1, 28, 28, 1])).dataSync(); }));
+      render();
+    }
+
+    trainBtn.addEventListener("click", train);
+    clearPad();
+  })();
 })();
 </script>
 </body>
